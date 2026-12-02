@@ -4,18 +4,24 @@
     const $ = id => document.getElementById(id);
     const panel = $('cmsPrep');
     const key = 'grimripx.cms-prep.v1';
-    const labels = ['KV URL', 'Link TH', 'Deeplink', 'Title TH', 'Title EN', 'Desc TH', 'Desc EN', 'URL'];
+    const labels = ['KV URL', 'Link TH', 'Deeplink', 'Title TH', 'Title EN', 'Desc TH', 'Desc EN'];
     const enLink = value => valueOf(value, 1).replace(/^(https?:\/\/[^/]+)\/th(?=\/|[?#]|$)/i, '$1/en');
-    const output = row => [0,3,4,5,6,1].map(i => valueOf(row.data[i], i)).concat(enLink(row.data[1]), valueOf(row.data[7], 7), valueOf(row.data[2], 2));
+    const output = row => [0,3,4,5,6,1].map(i => valueOf(row.data[i], i)).concat(enLink(row.data[1]), valueOf(row.data[2], 2));
     const clean = value => String(value ?? '').replace(/[\x00-\x1f\x7f]/g, ' ').replace(/"/g, '').trim();
-    const valueOf = (value, index) => (index < 3 || index === 7) ? clean(value).replace(/\s/g, '') : clean(value);
-    const complete = row => row.data.length === 8 && row.data.every((v, i) => Boolean(valueOf(v, i)));
+    const valueOf = (value, index) => (index < 3) ? clean(value).replace(/\s/g, '') : clean(value);
+    const complete = row => row.data.length === 7 && row.data.every((v, i) => Boolean(valueOf(v, i)));
     let rows = [];
     let storageFailed = false;
     try {
         const saved = JSON.parse(localStorage.getItem(key) || '{}');
         rows = Array.isArray(saved.rows) ? saved.rows : [];
-        rows.forEach(r => { if (r.data.length === 7) { r.data.push(r.data[1] || ''); } });
+        rows.forEach(r => {
+            if (r.data.length === 8) {
+                if (!valueOf(r.data[1], 1)) r.data[1] = r.data[7] || '';
+                r.data = r.data.slice(0, 7);
+            }
+            if (!complete(r)) r.locked = false;
+        });
         $('prepSource').value = saved.source || '';
     } catch (error) {
         storageFailed = true;
@@ -51,7 +57,7 @@
             for (const part of parts) {
                 if (/^COL_/i.test(part)) {
                     if (current) blocks.push(current);
-                    current = { name: part, brand: '', order: '', data: Array(8).fill(''), locked: false, editing: false };
+                    current = { name: part, brand: '', order: '', data: Array(7).fill(''), locked: false, editing: false };
                 } else if (current) {
                     if (/^(?:GWP\s*)?\d+$/i.test(part)) current.order = part;
                     else if (!current.brand) current.brand = part;
@@ -129,8 +135,8 @@
         const copies = [];
         function update() {
             const count = row.data.filter((v, i) => valueOf(v, i)).length;
-            tr.classList.toggle('missing', count !== 8);
-            state.textContent = row.locked ? 'LOCKED · 8/8' : `${count}/8 · ${count !== 8 ? 'MISSING DATA' : row.editing ? 'EDITING' : 'READY'}`;
+            tr.classList.toggle('missing', count !== 7);
+            state.textContent = row.locked ? 'LOCKED · 7/7' : `${count}/7 · ${count !== 7 ? 'MISSING DATA' : row.editing ? 'EDITING' : 'READY'}`;
             state.title = labels.filter((_, i) => !valueOf(row.data[i], i)).join(', ');
             inputs.forEach((input, i) => {
                 if (!input) return;
@@ -146,7 +152,7 @@
             stats();
             queuePreview();
         }
-        [0,3,4,5,6,1,7,2].forEach(i => {
+        [0,3,4,5,6,1,2].forEach(i => {
             const value = row.data[i];
             const td = node('td');
             const input = node('textarea', undefined, 'prep-field');
@@ -267,7 +273,6 @@
     $('prepClear').onclick = () => { $('prepSource').value = ''; save(); };
     $('prepClearAll').onclick = () => {
         if (!rows.length && !$('prepSource').value) return;
-        //if (!confirm('Clear all CMS data, including locked rows? This cannot be undone.')) return;//
 
         rows = [];
         $('prepSource').value = '';
@@ -275,6 +280,7 @@
         $('prepFilter').value = 'all';
         $('prepSort').value = 'original';
         if ($('prepPreview').open) $('prepPreview').close();
+        hideHover();
         message('All CMS data cleared.');
         save();
         render();
