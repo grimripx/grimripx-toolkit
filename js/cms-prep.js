@@ -99,9 +99,7 @@
         img.alt = row.brand + ' KV';
         img.loading = 'eager';
         img.decoding = 'auto';
-        img.fetchPriority = 'high';
         img.referrerPolicy = 'no-referrer';
-        img.src = url;
         const b = button('', () => {
             hideHover();
             const dialog = $('prepPreview');
@@ -122,6 +120,7 @@
         });
         b.addEventListener('pointerleave', hideHover);
         cell.append(b);
+        img.src = url;
     }
     function rowView(row) {
         const tr = node('tr');
@@ -154,9 +153,11 @@
             stats();
             queuePreview();
         }
-        [0,3,4,5,6,1,2].forEach(i => {
+        const contentCells = {};
+        [0,3,5,4,6,1,2].forEach(i => {
             const value = row.data[i];
-            const td = node('td');
+            const group = [3,5].includes(i) ? 'TH' : [4,6].includes(i) ? 'EN' : '';
+            const td = group ? (contentCells[group] ||= node('td', undefined, 'prep-content-cell')) : node('td');
             const input = node('textarea', undefined, 'prep-field');
             input.rows = 3;
             input.value = value;
@@ -166,18 +167,13 @@
             inputs[i] = input;
             copies[i] = b;
             let imageTimer;
-
             input.addEventListener('input', () => {
                 if (row.locked) return;
                 row.data[i] = input.value;
-            
                 if (i === 0) {
                     clearTimeout(imageTimer);
-                    imageTimer = setTimeout(() => {
-                        preview(pic, row);
-                    }, 300);
+                    imageTimer = setTimeout(() => preview(pic, row), 300);
                 }
-            
                 update();
                 save();
             });
@@ -185,16 +181,20 @@
                 if (row.locked) return;
                 row.data[i] = valueOf(input.value, i);
                 input.value = row.data[i];
-                if (i === 0) {
-                    clearTimeout(imageTimer);
-                    preview(pic, row);
-                }
+                if (i === 0) { clearTimeout(imageTimer); preview(pic, row); }
                 if (complete(row) && !row.editing) row.locked = true;
                 update();
                 save();
             });
-            td.append(input, b);
-            tr.append(td);
+            if (group) {
+                const field = node('div', undefined, 'prep-content-field');
+                field.append(node('small', labels[i], 'prep-content-label'), input, b);
+                td.append(field);
+                if (!td.parentNode) tr.append(td);
+            } else {
+                td.append(input, b);
+                tr.append(td);
+            }
             if (i === 1) {
                 const enCell = node('td');
                 enInput = node('textarea', undefined, 'prep-field');
@@ -255,8 +255,8 @@
                     img.referrerPolicy = 'no-referrer';
                     img.alt = r.brand;
                     img.onerror = () => image.replaceChildren(node('span', 'Preview unavailable'));
-                    img.src = url;
                     image.append(img);
+                    img.src = url;
                 } else image.append(node('span', 'No KV image'));
                 card.append(image, node('h3', clean(r.data[lang === 'TH' ? 3 : 4]), 'prep-live-title'), node('p', clean(r.data[lang === 'TH' ? 5 : 6]), 'prep-live-desc'));
                 return card;
