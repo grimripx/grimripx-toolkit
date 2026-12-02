@@ -110,13 +110,20 @@
         <select id="prepFilter" aria-label="Filter status"><option value="all">All</option><option value="missing">Incomplete</option><option value="ready">Complete</option><option value="locked">Locked</option></select>
         <select id="prepSort" aria-label="Sort cards"><option value="original">Original order</option><option value="brand">Brand / GWP</option></select>
         <button id="prepCopyAll" type="button">Copy All Complete</button>
+        <button id="prepClearAll" type="button">Clear All</button>
     </div>
     <div class="prep-scroll" tabindex="0" aria-label="Horizontal CMS data table">
         <table class="prep-table"><thead><tr>
-            <th>Card / Brand / Order</th><th>Preview</th><th>KV URL</th><th>Link TH</th><th>Deeplink</th><th>DESC TH</th><th>DESC EN</th><th>Condition TH</th><th>Condition EN</th><th>Action</th>
+            <th>Card / Brand / Order</th><th>Preview</th><th>KV URL</th><th>Title TH</th><th>Title EN</th><th>Desc TH</th><th>Desc EN</th><th>Link TH</th><th>Link EN (Auto)</th><th>URL</th><th>Deeplink</th><th>Action</th>
         </tr></thead><tbody id="prepRows"></tbody></table>
     </div>
     <p><small>Complete rows auto-lock after leaving the last field. Unlock to edit, then Save &amp; Lock. Data is saved in this browser.</small></p>
+    <div class="prep-live">
+        <h2>TH PREVIEW</h2>
+        <div class="prep-live-stage"><h3>รับของขวัญเมื่อช้อป</h3><div class="prep-live-controls"><button type="button" data-live-scroll="TH" data-direction="-1" aria-label="Previous TH">←</button><button type="button" data-live-scroll="TH" data-direction="1" aria-label="Next TH">→</button></div><div id="prepLiveTH" class="prep-live-track"></div></div>
+        <h2>EN PREVIEW</h2>
+        <div class="prep-live-stage"><h3>Receive gifts when you shop</h3><div class="prep-live-controls"><button type="button" data-live-scroll="EN" data-direction="-1" aria-label="Previous EN">←</button><button type="button" data-live-scroll="EN" data-direction="1" aria-label="Next EN">→</button></div><div id="prepLiveEN" class="prep-live-track"></div></div>
+    </div>
     <dialog id="prepPreview"><button id="prepClosePreview" type="button">Close ×</button><img alt="KV preview"></dialog>
 </section>
 </main>
