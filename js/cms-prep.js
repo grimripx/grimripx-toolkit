@@ -4,15 +4,18 @@
     const $ = id => document.getElementById(id);
     const panel = $('cmsPrep');
     const key = 'grimripx.cms-prep.v1';
-    const labels = ['KV URL', 'Link TH', 'Deeplink', 'DESC TH', 'DESC EN', 'Condition TH', 'Condition EN'];
+    const labels = ['KV URL', 'Link TH', 'Deeplink', 'Title TH', 'Title EN', 'Desc TH', 'Desc EN', 'URL'];
+    const enLink = value => valueOf(value, 1).replace(/^(https?:\/\/[^/]+)\/th(?=\/|[?#]|$)/i, '$1/en');
+    const output = row => [0,3,4,5,6,1].map(i => valueOf(row.data[i], i)).concat(enLink(row.data[1]), valueOf(row.data[7], 7), valueOf(row.data[2], 2));
     const clean = value => String(value ?? '').replace(/[\x00-\x1f\x7f]/g, ' ').replace(/"/g, '').trim();
-    const valueOf = (value, index) => index < 3 ? clean(value).replace(/\s/g, '') : clean(value);
-    const complete = row => row.data.every((v, i) => Boolean(valueOf(v, i)));
+    const valueOf = (value, index) => (index < 3 || index === 7) ? clean(value).replace(/\s/g, '') : clean(value);
+    const complete = row => row.data.length === 8 && row.data.every((v, i) => Boolean(valueOf(v, i)));
     let rows = [];
     let storageFailed = false;
     try {
         const saved = JSON.parse(localStorage.getItem(key) || '{}');
         rows = Array.isArray(saved.rows) ? saved.rows : [];
+        rows.forEach(r => { if (r.data.length === 7) { r.data.push(r.data[1] || ''); } });
         $('prepSource').value = saved.source || '';
     } catch (error) {
         storageFailed = true;
@@ -48,7 +51,7 @@
             for (const part of parts) {
                 if (/^COL_/i.test(part)) {
                     if (current) blocks.push(current);
-                    current = { name: part, brand: '', order: '', data: Array(7).fill(''), locked: false, editing: false };
+                    current = { name: part, brand: '', order: '', data: Array(8).fill(''), locked: false, editing: false };
                 } else if (current) {
                     if (/^(?:GWP\s*)?\d+$/i.test(part)) current.order = part;
                     else if (!current.brand) current.brand = part;
@@ -122,13 +125,15 @@
         tr.append(pic);
         preview(pic, row);
         const inputs = [];
+        let enInput, enCopy;
         const copies = [];
         function update() {
             const count = row.data.filter((v, i) => valueOf(v, i)).length;
-            tr.classList.toggle('missing', count !== 7);
-            state.textContent = row.locked ? 'LOCKED · 7/7' : `${count}/7 · ${count !== 7 ? 'MISSING DATA' : row.editing ? 'EDITING' : 'READY'}`;
+            tr.classList.toggle('missing', count !== 8);
+            state.textContent = row.locked ? 'LOCKED · 8/8' : `${count}/8 · ${count !== 8 ? 'MISSING DATA' : row.editing ? 'EDITING' : 'READY'}`;
             state.title = labels.filter((_, i) => !valueOf(row.data[i], i)).join(', ');
             inputs.forEach((input, i) => {
+                if (!input) return;
                 input.readOnly = row.locked;
                 input.dataset.empty = String(!valueOf(row.data[i], i));
                 copies[i].disabled = !valueOf(row.data[i], i);
@@ -137,9 +142,12 @@
             lock.disabled = !row.locked && !complete(row);
             remove.disabled = row.locked;
             copyRow.disabled = !complete(row);
+            if (enInput) { enInput.value = enLink(row.data[1]); enCopy.disabled = !enInput.value; }
             stats();
+            queuePreview();
         }
-        row.data.forEach((value, i) => {
+        [0,3,4,5,6,1,7,2].forEach(i => {
+            const value = row.data[i];
             const td = node('td');
             const input = node('textarea', undefined, 'prep-field');
             input.rows = 3;
@@ -147,8 +155,8 @@
             input.placeholder = labels[i];
             input.setAttribute('aria-label', `${row.brand} ${row.order} ${labels[i]}`);
             const b = button('Copy', () => copy(valueOf(row.data[i], i), b), 'prep-copy');
-            inputs.push(input);
-            copies.push(b);
+            inputs[i] = input;
+            copies[i] = b;
             input.addEventListener('input', () => {
                 if (row.locked) return;
                 row.data[i] = input.value;
@@ -166,12 +174,22 @@
             });
             td.append(input, b);
             tr.append(td);
+            if (i === 1) {
+                const enCell = node('td');
+                enInput = node('textarea', undefined, 'prep-field');
+                enInput.rows = 3;
+                enInput.readOnly = true;
+                enInput.placeholder = 'Auto EN link';
+                enInput.setAttribute('aria-label', 'Link EN');
+                enCopy = button('Copy', () => copy(enLink(row.data[1]), enCopy), 'prep-copy');
+                enCell.append(enInput, enCopy);
+                tr.append(enCell);
+            }
         });
         const action = node('td');
         const actions = node('div', undefined, 'prep-actions');
         const lock = button('', () => {
             if (row.locked) {
-                if (!confirm('Unlock this row for editing?')) return;
                 row.locked = false;
                 row.editing = true;
             } else if (complete(row)) {
@@ -181,7 +199,7 @@
             update();
             save();
         });
-        const copyRow = button('Copy Row', () => copy(row.data.map(valueOf).join('\t'), copyRow), 'prep-copy');
+        const copyRow = button('Copy Row', () => copy(output(row).join('\t'), copyRow), 'prep-copy');
         const remove = button('Remove', () => {
             if (row.locked || !confirm('Remove this row?')) return;
             rows = rows.filter(r => r !== row);
@@ -194,6 +212,37 @@
         update();
         return tr;
     }
+    let previewTimer;
+    function queuePreview() {
+        clearTimeout(previewTimer);
+        previewTimer = setTimeout(renderPreviews, 100);
+    }
+    function renderPreviews() {
+        for (const lang of ['TH', 'EN']) {
+            const track = $('prepLive' + lang);
+            const position = track.scrollLeft;
+            const list = rows.filter(r => r.data.some(v => clean(v)));
+            if ($('prepSort').value === 'brand') list.sort((a,b) => a.brand.localeCompare(b.brand) || a.order.localeCompare(b.order, undefined, {numeric:true}));
+            track.replaceChildren(...list.map(r => {
+                const card = node('article', undefined, 'prep-live-card');
+                const image = node('div', undefined, 'prep-live-image');
+                const url = imageURL(r.data[0]);
+                if (url) {
+                    const img = node('img'); img.src = url; img.alt = r.brand; img.loading = 'lazy';
+                    img.onerror = () => image.replaceChildren(node('span', 'Preview unavailable'));
+                    image.append(img);
+                } else image.append(node('span', 'No KV image'));
+                card.append(image, node('h3', clean(r.data[lang === 'TH' ? 3 : 4]), 'prep-live-title'), node('p', clean(r.data[lang === 'TH' ? 5 : 6]), 'prep-live-desc'));
+                return card;
+            }));
+            if (!list.length) track.append(node('p', 'Add card data to preview.'));
+            track.scrollLeft = position;
+        }
+    }
+    document.querySelectorAll('[data-live-scroll]').forEach(b => b.onclick = () => {
+        const track = $('prepLive' + b.dataset.liveScroll);
+        track.scrollBy({left: Number(b.dataset.direction) * track.clientWidth * .85, behavior: 'smooth'});
+    });
     function render() {
         hideHover();
         const search = $('prepSearch').value.toLowerCase().trim();
@@ -203,6 +252,7 @@
         if ($('prepSort').value === 'brand') list.sort((a, b) => a.brand.localeCompare(b.brand) || a.order.localeCompare(b.order, undefined, { numeric: true }));
         $('prepRows').replaceChildren(...list.map(rowView));
         stats();
+        queuePreview();
     }
     $('prepExtract').onclick = () => {
         const parsed = parse($('prepSource').value);
@@ -215,12 +265,26 @@
         render();
     };
     $('prepClear').onclick = () => { $('prepSource').value = ''; save(); };
+    $('prepClearAll').onclick = () => {
+        if (!rows.length && !$('prepSource').value) return;
+        if (!confirm('Clear all CMS data, including locked rows? This cannot be undone.')) return;
+
+        rows = [];
+        $('prepSource').value = '';
+        $('prepSearch').value = '';
+        $('prepFilter').value = 'all';
+        $('prepSort').value = 'original';
+        if ($('prepPreview').open) $('prepPreview').close();
+        message('All CMS data cleared.');
+        save();
+        render();
+    };
     $('prepSource').oninput = save;
     $('prepSearch').oninput = render;
     $('prepFilter').onchange = render;
     $('prepSort').onchange = render;
     $('prepCopyAll').onclick = () => {
-        const text = rows.filter(complete).map(r => [r.name, r.brand, r.order, ...r.data.map(valueOf)].join('\t')).join('\n');
+        const text = rows.filter(complete).map(r => [r.name, r.brand, r.order, ...output(r)].join('\t')).join('\n');
         if (text) copy(text, $('prepCopyAll'));
         else message('No complete rows to copy.');
     };
