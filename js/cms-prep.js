@@ -97,7 +97,9 @@
         if (!url) { cell.append(node('small', 'No image')); return; }
         const img = node('img', undefined, 'prep-thumb');
         img.alt = row.brand + ' KV';
-        img.loading = 'lazy';
+        img.loading = 'eager';
+        img.decoding = 'auto';
+        img.fetchPriority = 'high';
         img.referrerPolicy = 'no-referrer';
         img.src = url;
         const b = button('', () => {
@@ -221,7 +223,7 @@
     let previewTimer;
     function queuePreview() {
         clearTimeout(previewTimer);
-        previewTimer = setTimeout(renderPreviews, 100);
+        previewTimer = setTimeout(renderPreviews, 500);
     }
     function renderPreviews() {
         for (const lang of ['TH', 'EN']) {
@@ -234,8 +236,13 @@
                 const image = node('div', undefined, 'prep-live-image');
                 const url = imageURL(r.data[0]);
                 if (url) {
-                    const img = node('img'); img.src = url; img.alt = r.brand; img.loading = 'lazy';
+                    const img = node('img');
+                    img.loading = 'eager';
+                    img.decoding = 'auto';
+                    img.referrerPolicy = 'no-referrer';
+                    img.alt = r.brand;
                     img.onerror = () => image.replaceChildren(node('span', 'Preview unavailable'));
+                    img.src = url;
                     image.append(img);
                 } else image.append(node('span', 'No KV image'));
                 card.append(image, node('h3', clean(r.data[lang === 'TH' ? 3 : 4]), 'prep-live-title'), node('p', clean(r.data[lang === 'TH' ? 5 : 6]), 'prep-live-desc'));
