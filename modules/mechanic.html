@@ -9,9 +9,15 @@
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <title>Mechanic Box Generator</title>
 <link rel="stylesheet" href="../css/mechanic-01.css">
-<link rel="stylesheet" href="../css/mechanic-02.css"><link rel="stylesheet" href="../css/mechanic-03.css"><link rel="stylesheet" href="../css/mechanic-04.css"><link rel="stylesheet" href="../css/mechanic-05.css"><link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link rel="stylesheet" href="../css/mechanic-06.css"></head>
+<link rel="stylesheet" href="../css/mechanic-02.css"><link rel="stylesheet" href="../css/mechanic-03.css"><link rel="stylesheet" href="../css/mechanic-04.css"><link rel="stylesheet" href="../css/mechanic-05.css"><link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link rel="stylesheet" href="../css/mechanic-06.css">
+<link rel="stylesheet" href="../css/cms-prep.css">
+</head>
 <body>
 <main>
+<nav class="prep-tabs" aria-label="Mechanic workspace">
+    <button type="button" data-prep-tab="generator" aria-pressed="true">01 / Mechanic Generator</button>
+    <button type="button" data-prep-tab="prep" aria-pressed="false">02 / CMS Data Prep</button>
+</nav>
 <section class="top">
 <div>
 <label>Brand Name</label>
@@ -89,7 +95,32 @@
 <p id="status" role="status">
 </p>
 </section>
+<section id="cmsPrep" hidden>
+    <h2>⌬ CMS DATA PREP</h2>
+    <label for="prepSource">SOURCE INPUT / CARD NAME · BRAND · GWP</label>
+    <textarea id="prepSource" rows="5" placeholder="COL_16DEC_GOA_BR_TEFAL_PRO_ONL_SMA[16-4]&#10;TEFAL&#10;GWP 1"></textarea>
+    <div class="prep-toolbar">
+        <button id="prepExtract" type="button">Extract / Append</button>
+        <button id="prepClear" type="button">Clear Source</button>
+        <span id="prepMessage" role="status"></span>
+    </div>
+    <div class="prep-stats" id="prepStats"></div>
+    <div class="prep-toolbar">
+        <input id="prepSearch" placeholder="Search card / brand / GWP" aria-label="Search cards">
+        <select id="prepFilter" aria-label="Filter status"><option value="all">All</option><option value="missing">Incomplete</option><option value="ready">Complete</option><option value="locked">Locked</option></select>
+        <select id="prepSort" aria-label="Sort cards"><option value="original">Original order</option><option value="brand">Brand / GWP</option></select>
+        <button id="prepCopyAll" type="button">Copy All Complete</button>
+    </div>
+    <div class="prep-scroll" tabindex="0" aria-label="Horizontal CMS data table">
+        <table class="prep-table"><thead><tr>
+            <th>Card / Brand / Order</th><th>Preview</th><th>KV URL</th><th>Link TH</th><th>Deeplink</th><th>DESC TH</th><th>DESC EN</th><th>Condition TH</th><th>Condition EN</th><th>Action</th>
+        </tr></thead><tbody id="prepRows"></tbody></table>
+    </div>
+    <p><small>Complete rows auto-lock after leaving the last field. Unlock to edit, then Save &amp; Lock. Data is saved in this browser.</small></p>
+    <dialog id="prepPreview"><button id="prepClosePreview" type="button">Close ×</button><img alt="KV preview"></dialog>
+</section>
 </main>
 <script src="../js/mechanic.js"></script>
+<script src="../js/cms-prep.js"></script>
 <script src="../js/mechanic-02.js"></script></body>
 </html>
