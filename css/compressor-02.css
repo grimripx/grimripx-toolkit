@@ -1,0 +1,8 @@
+body{background:var(--bg)!important;background-image:none!important} body::before,body::after{display:none!important} :root{--fg:#f5f5f5} :root[data-theme=light]{--fg:#111318} h1,h2,.eyebrow{color:var(--fg)!important} .glass {position:relative; isolation:isolate; border:1px solid transparent!important; border-radius:0!important; background:transparent!important; box-shadow:none!important; overflow:visible;}
+.glass::before,.glass::after {content:'';display:block!important;position:absolute;inset:-1px;width:auto;height:auto;border:0;pointer-events:none;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);}
+.glass::before {background:color-mix(in srgb,var(--accent) 65%,var(--panel));z-index:-2;transition:background .28s;}
+.glass::after {inset:0;background:var(--panel);z-index:-1;clip-path:polygon(11px 0,100% 0,100% calc(100% - 11px),calc(100% - 11px) 100%,0 100%,0 11px);}
+.glass:hover::before,.glass:focus-within::before {background:var(--accent);}
+.glass {filter:drop-shadow(0 0 3px color-mix(in srgb,var(--accent) 14%,transparent));transition:filter .28s,color .28s;}
+.glass:hover {filter:drop-shadow(0 0 5px color-mix(in srgb,var(--accent) 23%,transparent));}
+ .settings:has(.mode-picker.open){z-index:20} .drop.over::before{background:var(--accent)} @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}

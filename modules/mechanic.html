@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="th">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<link href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<title>Mechanic Box Generator</title>
+<link rel="stylesheet" href="../css/mechanic-01.css">
+<link rel="stylesheet" href="../css/mechanic-02.css"><link rel="stylesheet" href="../css/mechanic-03.css"><link rel="stylesheet" href="../css/mechanic-04.css"><link rel="stylesheet" href="../css/mechanic-05.css"><link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link rel="stylesheet" href="../css/mechanic-06.css"></head>
+<body>
+<main>
+<section class="top">
+<div>
+<label>Brand Name</label>
+<input id="brand" placeholder="ชื่อแบรนด์"/>
+<button class="clear-btn" id="clearAll" type="button">Clear All</button>
+</div>
+<div>
+<label>Start Time</label>
+<input id="st" placeholder="HH:mm"/>
+</div>
+<div>
+<label>End Time</label>
+<input id="et" placeholder="HH:mm"/>
+</div>
+</section>
+<section>
+<div class="scroll">
+<table>
+<colgroup>
+<col style="width:35px"/>
+<col/>
+<col/>
+<col/>
+<col/>
+<col style="width:140px"/>
+<col style="width:140px"/>
+<col style="width:140px"/>
+<col/>
+<col/>
+<col style="width:105px"/>
+<col style="width:120px"/>
+</colgroup>
+<thead>
+<tr>
+<th>No.</th>
+<th>TITLE TH</th>
+<th>TITLE EN</th>
+<th>DESC TH</th>
+<th>DESC EN</th>
+<th>Background Color</th>
+<th>START</th>
+<th>END</th>
+<th>Redirect Link</th>
+<th>Deeplink</th>
+<th class="parameter-header">#productlist</th>
+<th class="parameter-header">&amp;ignore_cms=true</th>
+</tr>
+</thead>
+<tbody id="body">
+</tbody>
+</table>
+</div>
+<p>
+<small>Double Click ช่องวันที่เพื่อเปิดปฏิทิน · สามารถเว้นวันที่ได้ · ข้อมูลบันทึกในเบราว์เซอร์ · Ctrl + V วางหลายแถว/คอลัมน์ · Ctrl + Shift + V วางในช่องเดียว</small>
+</p>
+</section>
+<section>
+<div class="bar"><h2>Live Preview</h2>
+<button class="primary" id="th">TH</button>
+<button id="en">EN</button>
+</div>
+<div class="preview" id="preview">
+</div>
+<p>
+<small>Excel Text Color: #FFFFFF · Preview แสดงข้อความสีขาวทุกสีพื้นหลัง</small>
+</p>
+</section>
+<section>
+<div class="bar">
+<span style="flex:1">
+</span>
+<button class="primary" id="dlth">Download TH .xlsx</button>
+<button class="primary" id="dlen">Download EN .xlsx</button>
+</div>
+<p id="status" role="status">
+</p>
+</section>
+</main>
+<script src="../js/mechanic.js"></script>
+<script src="../js/mechanic-02.js"></script></body>
+</html>

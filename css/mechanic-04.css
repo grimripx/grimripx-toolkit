@@ -1,0 +1,8 @@
+body{background:var(--bg)!important;background-image:none!important} body::before,body::after{display:none!important} h1,h2,h3{color:var(--text)!important} :root{--text:#f5f5f5} :root[data-theme=light]{--text:#111318} main > section {position:relative; isolation:isolate; border:1px solid transparent!important; border-radius:0!important; background:transparent!important; box-shadow:none!important; overflow:visible;}
+main > section::before,main > section::after {content:'';display:block!important;position:absolute;inset:-1px;width:auto;height:auto;border:0;pointer-events:none;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);}
+main > section::before {background:color-mix(in srgb,var(--accent) 65%,var(--glass));z-index:-2;transition:background .28s;}
+main > section::after {inset:0;background:var(--glass);z-index:-1;clip-path:polygon(11px 0,100% 0,100% calc(100% - 11px),calc(100% - 11px) 100%,0 100%,0 11px);}
+main > section:hover::before,main > section:focus-within::before {background:var(--accent);}
+main > section {filter:drop-shadow(0 0 3px color-mix(in srgb,var(--accent) 14%,transparent));transition:filter .28s,color .28s;}
+main > section:hover {filter:drop-shadow(0 0 5px color-mix(in srgb,var(--accent) 23%,transparent));}
+ .flatpickr-weekday{color:var(--text)!important} .flatpickr-weekdays,.flatpickr-weekdaycontainer{background:var(--calendar)!important} @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}

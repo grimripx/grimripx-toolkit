@@ -1,0 +1,17 @@
+body{background:var(--bg)!important;background-image:none!important} :root{--text:#f5f5f5} :root[data-theme=light]{--text:#111318} :root[data-theme=contrast]{--text:#fff;--line:#777} 
+#studio h2,#assets h2,#studio .fold-toggle,#assets .base-box label,h2:before{color:var(--text)!important} .tabs button{color:var(--text)!important;background:var(--panel)!important} .tabs button.active{background:var(--panel)!important;box-shadow:0 0 9px color-mix(in srgb,var(--module) 22%,transparent),inset 0 -2px var(--module)!important} .tabs button:hover{border-color:var(--module)} .fold-toggle:hover span:first-child{text-shadow:none!important} .fold-toggle:hover{filter:none} .extensions button.active{background:var(--bg)!important} .copy:hover{background:var(--panel)!important} .flatpickr-weekday{color:var(--text)!important} .flatpickr-weekdays,.flatpickr-weekdaycontainer{background:var(--panel)!important}
+.panel {position:relative; isolation:isolate; border:1px solid transparent!important; border-radius:0!important; background:transparent!important; box-shadow:none!important; overflow:visible;}
+.panel::before,.panel::after {content:'';display:block!important;position:absolute;inset:-1px;width:auto;height:auto;border:0;pointer-events:none;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);}
+.panel::before {background:color-mix(in srgb,var(--accent) 65%,var(--panel));z-index:-2;transition:background .28s;}
+.panel::after {inset:0;background:var(--panel);z-index:-1;clip-path:polygon(11px 0,100% 0,100% calc(100% - 11px),calc(100% - 11px) 100%,0 100%,0 11px);}
+.panel:hover::before,.panel:focus-within::before {background:var(--accent);}
+.panel {filter:drop-shadow(0 0 3px color-mix(in srgb,var(--accent) 14%,transparent));transition:filter .28s,color .28s;}
+.panel:hover {filter:drop-shadow(0 0 5px color-mix(in srgb,var(--accent) 23%,transparent));}
+.base-box {position:relative; isolation:isolate; border:1px solid transparent!important; border-radius:0!important; background:transparent!important; box-shadow:none!important; overflow:visible;}
+.base-box::before,.base-box::after {content:'';display:block!important;position:absolute;inset:-1px;width:auto;height:auto;border:0;pointer-events:none;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);}
+.base-box::before {background:color-mix(in srgb,var(--accent) 65%,var(--bg));z-index:-2;transition:background .28s;}
+.base-box::after {inset:0;background:var(--bg);z-index:-1;clip-path:polygon(11px 0,100% 0,100% calc(100% - 11px),calc(100% - 11px) 100%,0 100%,0 11px);}
+.base-box:hover::before,.base-box:focus-within::before {background:var(--accent);}
+.base-box {filter:drop-shadow(0 0 3px color-mix(in srgb,var(--accent) 14%,transparent));transition:filter .28s,color .28s;}
+.base-box:hover {filter:drop-shadow(0 0 5px color-mix(in srgb,var(--accent) 23%,transparent));}
+#campaignConfig{overflow:visible!important} #studio .title-fold{filter:none} .panel:has(.custom-select.open){z-index:20} .panel:has(.flatpickr-calendar.open){z-index:20} .fold-toggle:focus-visible{outline:2px solid var(--accent)!important} @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}

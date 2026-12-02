@@ -1,0 +1,5 @@
+
+.glass {--rail:0px;}
+.glass:hover {--rail:5px;}
+.glass::after {clip-path:polygon(calc(11px + var(--rail)) 0,100% 0,100% calc(100% - 11px),calc(100% - 11px) 100%,var(--rail) 100%,var(--rail) 11px);transition:clip-path .24s ease,background .28s;}
+@media(prefers-reduced-motion:reduce){.glass::after{transition:none!important}}

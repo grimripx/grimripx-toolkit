@@ -1,0 +1,17 @@
+
+/* V11.9 — unified typography */
+html, body, body *, body *::before, body *::after {font-family:'Rajdhani', 'Leelawadee UI', Tahoma, sans-serif !important;}
+body {font-size:17px!important; font-weight:500; line-height:1.45;}
+button,input,select,textarea,a.download {font-size:17px!important;}
+button,a.download {font-weight:600;}
+label,th,small,.muted,.tag,.eyebrow {font-size:15px!important;}
+table,td,.ref,.cell,.value {font-size:17px!important;}
+h1 {font-size:36px!important;font-weight:700;}
+h2,.fold-toggle {font-size:20px!important;font-weight:700;}
+h3 {font-size:18px!important;}
+.copy,#copyBrand,[data-copy-input],#copyPaths,#copyLinks {font-size:16px!important;min-height:40px;}
+.flatpickr-calendar .flatpickr-day,.flatpickr-calendar .flatpickr-weekday {font-size:15px!important;}
+
+.panel .panel,.panel .base-box {border:1px solid color-mix(in srgb,var(--accent) 32%,var(--line))!important;background:var(--panel)!important;filter:none!important;box-shadow:none!important;border-radius:0!important;}
+.panel .panel::before,.panel .panel::after,.panel .base-box::before,.panel .base-box::after {display:none!important;}
+.panel .panel:hover,.panel .base-box:hover {border-color:color-mix(in srgb,var(--accent) 65%,var(--line))!important;}
