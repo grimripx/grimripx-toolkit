@@ -13,7 +13,7 @@ main > [hidden] { display: none !important; }
 .prep-stat { padding: 10px; border: 1px solid var(--border); background: var(--field); }
 .prep-stat strong { display: block; font-size: 26px; }
 .prep-scroll { overflow: auto; max-height: 72vh; min-height: 180px; border: 1px solid var(--border); }
-#cmsPrep .prep-table { table-layout: fixed; width: 1970px; min-width: 1970px; border-collapse: separate; border-spacing: 0; }
+#cmsPrep .prep-table { table-layout: fixed; width: 2450px; min-width: 2450px; border-collapse: separate; border-spacing: 0; }
 #cmsPrep th, #cmsPrep td { padding: 8px; vertical-align: top; border-bottom: 1px solid var(--border); }
 #cmsPrep th { position: sticky; top: 0; z-index: 3; background: var(--calendar); text-align: left; }
 #cmsPrep th:first-child, #cmsPrep td:first-child { position: sticky; left: 0; width: 250px; z-index: 2; background: var(--bg); }
@@ -38,3 +38,27 @@ main > [hidden] { display: none !important; }
 #prepPreview::backdrop { background: #000a; }
 .prep-hover { position: fixed; z-index: 9999; pointer-events: none; width: min(420px, 45vw); max-height: 45vh; object-fit: contain; background: var(--bg); border: 1px solid var(--accent); }
 @media (max-width: 600px) { .prep-stats { grid-template-columns: repeat(2, 1fr); } }
+
+/* Storefront preview — deliberately white in every workspace theme. */
+.prep-live { margin-top: 24px; }
+.prep-live-stage { position: relative; background: #fff; color: #171717; padding: 28px clamp(16px, 3vw, 48px); margin-bottom: 24px; font-family: Arial, sans-serif; }
+.prep-live-stage > h3 { color: #171717; font-size: 26px; margin: 0 0 28px; padding-right: 90px; }
+.prep-live-track { display: flex; gap: clamp(16px, 2.4vw, 40px); overflow-x: auto; scroll-snap-type: x proximity; padding-bottom: 12px; }
+.prep-live-card { flex: 0 0 29.5%; min-width: 210px; scroll-snap-align: start; }
+.prep-live-image { aspect-ratio: 448 / 276; background: #f0f0f0; display: grid; place-items: center; overflow: hidden; }
+.prep-live-image img { width: 100%; height: 100%; object-fit: contain; }
+.prep-live-card .prep-live-title { color: #171717; font-size: clamp(17px, 1.5vw, 24px); font-weight: 700; line-height: 1.45; margin: 9px 0 4px; overflow-wrap: anywhere; }
+.prep-live-card .prep-live-desc { color: #171717; font-size: 16px; line-height: 1.5; margin: 0; overflow-wrap: anywhere; }
+.prep-live-controls { position: absolute; right: 16px; top: 20px; display: flex; gap: 6px; }
+.prep-live-controls button { background: #fff; color: #171717; border: 1px solid #ddd; min-width: 36px; }
+@media (max-width: 600px) { .prep-live-card { flex-basis: 78%; } }
+
+/* Destructive workspace action */
+#prepClearAll {
+    color: #e45b5b;
+    border-color: #e45b5b;
+}
+#prepClearAll:hover {
+    background: #a52b2b;
+    color: #fff;
+}
