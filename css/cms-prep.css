@@ -62,3 +62,13 @@ main > [hidden] { display: none !important; }
     background: #a52b2b;
     color: #fff;
 }
+
+/* V12.7 — paired content fields and theme-independent storefront */
+#cmsPrep .prep-table { width: 1780px; min-width: 1780px; }
+#cmsPrep .prep-table th:nth-child(4), #cmsPrep .prep-table th:nth-child(5) { width: 280px; }
+#cmsPrep .prep-content-field + .prep-content-field { margin-top: 12px; }
+#cmsPrep .prep-content-label { display: block; margin-bottom: 4px; }
+#cmsPrep .prep-content-field textarea { min-height: 72px; }
+#cmsPrep .prep-live-stage { background: #fff !important; color: #111 !important; color-scheme: light; }
+#cmsPrep .prep-live-stage h3, #cmsPrep .prep-live-stage p, #cmsPrep .prep-live-stage span { color: #111 !important; opacity: 1 !important; }
+#cmsPrep .prep-live-stage .prep-live-title { font-weight: 700; }
