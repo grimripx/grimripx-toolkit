@@ -267,7 +267,7 @@
     $('prepClear').onclick = () => { $('prepSource').value = ''; save(); };
     $('prepClearAll').onclick = () => {
         if (!rows.length && !$('prepSource').value) return;
-        if (!confirm('Clear all CMS data, including locked rows? This cannot be undone.')) return;
+        //if (!confirm('Clear all CMS data, including locked rows? This cannot be undone.')) return;//
 
         rows = [];
         $('prepSource').value = '';
