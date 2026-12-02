@@ -165,9 +165,19 @@
             const b = button('Copy', () => copy(valueOf(row.data[i], i), b), 'prep-copy');
             inputs[i] = input;
             copies[i] = b;
+            let imageTimer;
+
             input.addEventListener('input', () => {
                 if (row.locked) return;
                 row.data[i] = input.value;
+            
+                if (i === 0) {
+                    clearTimeout(imageTimer);
+                    imageTimer = setTimeout(() => {
+                        preview(pic, row);
+                    }, 300);
+                }
+            
                 update();
                 save();
             });
@@ -175,7 +185,10 @@
                 if (row.locked) return;
                 row.data[i] = valueOf(input.value, i);
                 input.value = row.data[i];
-                if (i === 0) preview(pic, row);
+                if (i === 0) {
+                    clearTimeout(imageTimer);
+                    preview(pic, row);
+                }
                 if (complete(row) && !row.editing) row.locked = true;
                 update();
                 save();
