@@ -1,0 +1,40 @@
+/* CMS Data Prep — scoped to avoid changing the existing generator. */
+main > [hidden] { display: none !important; }
+.prep-tabs { display: flex; gap: 8px; margin-bottom: 12px; }
+.prep-tabs button { flex: 1; border-radius: 0; }
+.prep-tabs button[aria-pressed="true"] { background: var(--accent); color: var(--accent-text); }
+#cmsPrep { min-width: 0; }
+#cmsPrep textarea { resize: vertical; }
+#prepSource { width: 100%; min-height: 110px; }
+.prep-toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0; }
+.prep-toolbar input { flex: 1 1 220px; }
+.prep-toolbar select { width: auto; }
+.prep-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 14px 0; }
+.prep-stat { padding: 10px; border: 1px solid var(--border); background: var(--field); }
+.prep-stat strong { display: block; font-size: 26px; }
+.prep-scroll { overflow: auto; max-height: 72vh; min-height: 180px; border: 1px solid var(--border); }
+#cmsPrep .prep-table { table-layout: fixed; width: 1970px; min-width: 1970px; border-collapse: separate; border-spacing: 0; }
+#cmsPrep th, #cmsPrep td { padding: 8px; vertical-align: top; border-bottom: 1px solid var(--border); }
+#cmsPrep th { position: sticky; top: 0; z-index: 3; background: var(--calendar); text-align: left; }
+#cmsPrep th:first-child, #cmsPrep td:first-child { position: sticky; left: 0; width: 250px; z-index: 2; background: var(--bg); }
+#cmsPrep th:first-child { z-index: 4; background: var(--calendar); }
+#cmsPrep th:nth-child(2) { width: 140px; }
+#cmsPrep th:last-child { width: 145px; }
+#cmsPrep tr.missing td { background: color-mix(in srgb, #e54848 14%, var(--bg)); }
+#cmsPrep tr.missing textarea[data-empty="true"] { border-color: #e56a6a; }
+#cmsPrep textarea.prep-field { width: 100%; min-height: 95px; display: block; margin-bottom: 5px; }
+#cmsPrep textarea[readonly] { opacity: .85; }
+#cmsPrep .prep-card-name { overflow-wrap: anywhere; font-size: 14px; color: var(--muted); }
+#cmsPrep .prep-brand { font-size: 20px; font-weight: 700; }
+#cmsPrep .prep-state { display: block; margin-top: 6px; }
+#cmsPrep tr.missing .prep-state { color: #e56a6a; }
+#cmsPrep .prep-thumb { width: 120px; height: 90px; object-fit: contain; background: var(--field); cursor: zoom-in; }
+#cmsPrep .prep-image-button { padding: 0; border: 0; background: transparent; }
+#cmsPrep .prep-copy { color: white; background: transparent; border: 1px solid var(--border); min-height: 30px; }
+[data-theme="light"] #cmsPrep .prep-copy { color: black; }
+#cmsPrep .prep-actions { display: grid; gap: 6px; }
+#prepPreview { position: fixed; inset: 0; margin: auto; max-width: 90vw; max-height: 85vh; background: var(--bg); color: var(--text); border: 1px solid var(--accent); }
+#prepPreview img { display: block; max-width: 80vw; max-height: 70vh; object-fit: contain; }
+#prepPreview::backdrop { background: #000a; }
+.prep-hover { position: fixed; z-index: 9999; pointer-events: none; width: min(420px, 45vw); max-height: 45vh; object-fit: contain; background: var(--bg); border: 1px solid var(--accent); }
+@media (max-width: 600px) { .prep-stats { grid-template-columns: repeat(2, 1fr); } }
